@@ -71,24 +71,19 @@ h3,
   color: rgba(255, 255, 255, 0.9);
 }
 
-.hero-label {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+
 
 .hero-image,
 .experience-image,
 .about-image {
-  border-radius: 1.2rem;
+  border-radius: 15px;
   box-shadow: 0 20px 40px rgba(23, 74, 58, 0.14);
 }
 
+.hero-image:hover {
+  transform: scale(1.02);
+  transition: transform 0.67s ease-in-out;
+}
 .btn-primary {
   background-color: var(--marrom);
   border-color: var(--marrom);
@@ -117,7 +112,7 @@ h3,
 .feature-card,
 .menu-card {
   border: 1px solid rgba(23, 74, 58, 0.08);
-  border-radius: 1rem;
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -155,6 +150,23 @@ h3,
   border: 1px solid rgba(23, 74, 58, 0.08);
   border-radius: 1rem;
   padding: 2rem;
+}
+
+.pedido-resumo {
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(23, 74, 58, 0.12);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.pedido-resumo .section-title,
+.pedido-etapa .section-title {
+  margin-bottom: 1rem;
+}
+
+.pedido-etapa + .pedido-etapa {
+  border-top: 1px solid rgba(23, 74, 58, 0.12);
+  padding-top: 1.5rem;
 }
 
 .form-control,
@@ -196,6 +208,68 @@ textarea {
   color: var(--branco);
 }
 
+/* Carrinho e ações do cardápio */
+.produto-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.quantidade-produto {
+  width: 4.25rem;
+  text-align: center;
+}
+
+.carrinho-section {
+  scroll-margin-top: 1rem;
+}
+
+.carrinho-contador,
+.carrinho-total span,
+.carrinho-total strong {
+  color: var(--verde-escuro);
+}
+
+.carrinho-contador {
+  background-color: var(--verde) !important;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.carrinho-box {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 74, 58, 0.12);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.quantidade-carrinho {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.quantidade-carrinho .btn {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+.carrinho-total {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+}
+
+.produto-carrinho {
+  min-width: 150px;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
 @media (max-width: 991.98px) {
   .hero-section {
     text-align: center;
@@ -216,7 +290,33 @@ textarea {
     padding: 1.2rem;
   }
 
+  .pedido-resumo {
+    padding: 1rem;
+  }
+
   .site-footer {
     text-align: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .produto-acoes {
+    width: 100%;
+  }
+
+  .produto-acoes .quantidade-produto {
+    flex: 0 0 4.25rem;
+  }
+
+  .produto-acoes .btn {
+    flex: 1;
+  }
+
+  .carrinho-box {
+    padding: 0.8rem;
+  }
+
+  .carrinho-box .table {
+    min-width: 570px;
   }
 }

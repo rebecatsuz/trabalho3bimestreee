@@ -47,7 +47,7 @@ O layout foi desenvolvido para funcionar em celulares, tablets e computadores, c
 ## GitHub Pages
 
 Link do site:
-[COLOCAR LINK DO GITHUB PAGES AQUI]
+(https://github.com/rebecatsuz/trabalho3bimestreee.git)
 
 ## Autora
 

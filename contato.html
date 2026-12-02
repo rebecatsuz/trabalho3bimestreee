@@ -62,59 +62,62 @@
             <h1 class="page-title">Faça seu pedido ou fale com a gente</h1>
           </div>
 
-          <form class="contact-form">
-            <div class="mb-3">
-              <label for="nome" class="form-label">Nome</label>
-              <input type="text" class="form-control" id="nome" name="nome" />
-            </div>
+          <form class="contact-form" id="pedidoForm" novalidate>
+            <div id="pedidoErros" class="alert alert-danger d-none" role="alert"></div>
+            <div id="pedidoSucesso" class="alert alert-success custom-alert d-none" role="alert"></div>
 
-            <div class="mb-3">
-              <label for="email" class="form-label">E-mail</label>
-              <input type="email" class="form-control" id="email" name="email" />
-            </div>
+            <section class="pedido-resumo mb-4" aria-labelledby="tituloResumoPedido">
+              <h2 class="section-title fs-4 text-start" id="tituloResumoPedido">1. Revise seu pedido</h2>
+              <div id="resumoPedidoContato"></div>
+              <div class="d-flex justify-content-end align-items-center gap-3 carrinho-total">
+                <strong>Total:</strong>
+                <span id="totalPedidoContato">R$ 0,00</span>
+              </div>
+            </section>
 
-            <div class="mb-3">
-              <label for="telefone" class="form-label">Telefone</label>
-              <input type="tel" class="form-control" id="telefone" name="telefone" />
-            </div>
+            <section class="pedido-etapa mb-4" aria-labelledby="tituloDadosCliente">
+              <h2 class="section-title fs-4 text-start" id="tituloDadosCliente">2. Seus dados</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nome" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="nome" name="nome" autocomplete="name" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="telefone" class="form-label">Telefone</label>
+                  <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(14) 99999-9999" autocomplete="tel" required />
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" required />
+                </div>
+              </div>
+            </section>
 
-            <div class="mb-3">
-              <label for="categoria" class="form-label">Escolha uma categoria</label>
-              <select class="form-select" id="categoria" name="categoria">
-                <option selected>Selecione</option>
-                <option value="cafes">Cafés</option>
-                <option value="gelados">Bebidas geladas</option>
-                <option value="doces">Doces</option>
-                <option value="salgados">Salgados</option>
-              </select>
-            </div>
+            <section class="pedido-etapa mb-4" aria-labelledby="tituloPagamentoRetirada">
+              <h2 class="section-title fs-4 text-start" id="tituloPagamentoRetirada">3. Pagamento e retirada</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="pagamento" class="form-label">Forma de pagamento</label>
+                  <select class="form-select" id="pagamento" name="pagamento" required>
+                    <option value="" selected>Selecione uma forma de pagamento</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de crédito">Cartão de crédito</option>
+                    <option value="Cartão de débito">Cartão de débito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="data" class="form-label">Data para retirada</label>
+                  <input type="date" class="form-control" id="data" name="data" required />
+                </div>
+              </div>
+            </section>
 
-            <div class="mb-3">
-              <label for="produto" class="form-label">Produto de interesse</label>
-              <select class="form-select" id="produto" name="produto">
-                <option selected>Selecione</option>
-                <option value="espresso">Café Espresso</option>
-                <option value="cappuccino">Cappuccino Cremoso</option>
-                <option value="frappe">Frappe de Chocolate</option>
-                <option value="brownie">Brownie</option>
-                <option value="croissant">Croissant</option>
-              </select>
-            </div>
-
-            <div class="mb-3">
-              <label for="quantidade" class="form-label">Quantidade</label>
-              <input type="number" class="form-control" id="quantidade" name="quantidade" min="1" value="1" />
-            </div>
-
-            <div class="mb-3">
-              <label for="data" class="form-label">Data</label>
-              <input type="date" class="form-control" id="data" name="data" />
-            </div>
-
-            <div class="mb-3">
-              <label for="mensagem" class="form-label">Mensagem</label>
-              <textarea class="form-control" id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem..."></textarea>
-            </div>
+            <section class="pedido-etapa mb-4" aria-labelledby="tituloObservacoes">
+              <h2 class="section-title fs-4 text-start" id="tituloObservacoes">4. Observações</h2>
+              <label for="mensagem" class="form-label">Algum detalhe para prepararmos seu pedido?</label>
+              <textarea class="form-control" id="mensagem" name="mensagem" rows="3" placeholder="Ex.: sem açúcar, retirar talher..."></textarea>
+            </section>
 
             <div class="form-check mb-3">
               <input class="form-check-input" type="checkbox" id="novidades" name="novidades" />
@@ -123,7 +126,7 @@
               </label>
             </div>
 
-            <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+            <button type="submit" class="btn btn-primary">Confirmar pedido</button>
           </form>
 
         </div>
@@ -150,5 +153,6 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
+    <script src="js/pedido.js"></script>
   </body>
 </html>
